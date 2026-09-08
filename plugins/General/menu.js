@@ -27,7 +27,7 @@ export default {
     run: async (context) => {
         const { client, m, mode, pict, botname, prefix } = context;
 
-        await client.sendMessage(m.chat, { react: { text: 'ð¤', key: m.key } });
+        await client.sendMessage(m.chat, { react: { text: '🤖', key: m.key } });
 
         const bodyText = m.body || '';
         const cleanText = bodyText.trimStart().slice(prefix.length).trimStart();
@@ -35,54 +35,54 @@ export default {
 
         if (cleanText !== '' && !['menu', 'commands', 'list', 'cmds', 'm', 'help', 'cmd', 'commandlist', 'allcmds'].includes(firstWord)) {
             const commandName = cleanText.split(' ')[0];
-            return sendInteractive(client, m, `â­ââ ã EÊÊá´Êã\nâ Yo ${m.pushName}, what's with the\nâ extra bullshit after "${commandName}"?\nâ Just type *${prefix}menu* properly, moron.\nâ°âââââââââââââââ\n> Â©ðð¨ð°ðð«ðð ððð¬ð­ð¨ð§ ðððð¡`);
+            return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ Yo ${m.pushName}, what's with the\n│ extra bullshit after "${commandName}"?\n│ Just type *${prefix}menu* properly, moron.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐆𝐞𝐬𝐭𝐨𝐧 𝐓𝐞𝐜𝐡`);
         }
 
         const greeting = getTimeGreeting();
         const menuText =
-            `â­ââ ã Má´É´á´ã\n` +
-            `â \n` +
-            `â ${greeting}, @${m.sender.split('@')[0].split(':')[0]}\n` +
-            `â \n` +
-            `â Bot: GESTON-MD\n` +
-            `â Prefix: ${prefix}\n` +
-            `â Mode: ${mode}\n` +
-            `â \n` +
-            `â Select a category below.\n` +
-            `â°âââââââââââââââ`;
+            `╭─❏ 「 Mᴇɴᴜ」\n` +
+            `│ \n` +
+            `│ ${greeting}, @${m.sender.split('@')[0].split(':')[0]}\n` +
+            `│ \n` +
+            `│ Bot: GESTON-MD\n` +
+            `│ Prefix: ${prefix}\n` +
+            `│ Mode: ${mode}\n` +
+            `│ \n` +
+            `│ Select a category below.\n` +
+            `╰───────────────`;
 
         const sections = [
             {
-                title: 'â ð¾ð¤ð§ð ð¾ð¤ð¢ð¢ðð£ðð¨ â',
-                highlight_label: 'Â© ä¸¨å å',
+                title: '⌜ 𝘾𝙤𝙧𝙚 𝘾𝙤𝙢𝙢𝙖𝙣𝙙𝙨 ⌟',
+                highlight_label: '© 丨几匚',
                 rows: [
-                    { title: 'ðð®ð¥ð¥ððð§ð®', description: 'Display all commands', id: `${prefix}fullmenu` },
-                    { title: 'ððð¯', description: 'Send developer contact', id: `${prefix}dev` },
-                    { title: 'ððð©ð¨ð«ð­', description: 'Report a bug to dev', id: `${prefix}report` },
+                    { title: '𝐅𝐮𝐥𝐥𝐌𝐞𝐧𝐮', description: 'Display all commands', id: `${prefix}fullmenu` },
+                    { title: '𝐃𝐞𝐯', description: 'Send developer contact', id: `${prefix}dev` },
+                    { title: '𝐑𝐞𝐩𝐨𝐫𝐭', description: 'Report a bug to dev', id: `${prefix}report` },
                 ] },
             {
-                title: 'ðð£ðð¤ ð½ð¤ð©',
-                highlight_label: 'Â© ä¸¨å å',
+                title: '𝙄𝙣𝙛𝙤 𝘽𝙤𝙩',
+                highlight_label: '© 丨几匚',
                 rows: [
-                    { title: 'ðð¢ð§ð ', description: 'Check bot speed', id: `${prefix}ping` },
-                    { title: 'ððð­ð­ð¢ð§ð ð¬', description: 'Show bot settings', id: `${prefix}settings` },
-                    { title: 'ðð¨ðð', description: 'Toggle bot mode', id: `${prefix}mode` },
-                    { title: 'ðð©ð­ð¢ð¦ð', description: 'Check how long bot has been running', id: `${prefix}uptime` },
+                    { title: '𝐏𝐢𝐧𝐠', description: 'Check bot speed', id: `${prefix}ping` },
+                    { title: '𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', description: 'Show bot settings', id: `${prefix}settings` },
+                    { title: '𝐌𝐨𝐝𝐞', description: 'Toggle bot mode', id: `${prefix}mode` },
+                    { title: '𝐔𝐩𝐭𝐢𝐦𝐞', description: 'Check how long bot has been running', id: `${prefix}uptime` },
                 ] },
             {
-                title: 'ð¾ðð©ððð¤ð§ð® ððð£ðªð¨',
-                highlight_label: 'Â© ä¸¨å å',
+                title: '𝘾𝙖𝙩𝙚𝙜𝙤𝙧𝙮 𝙈𝙚𝙣𝙪𝙨',
+                highlight_label: '© 丨几匚',
                 rows: [
-                    { title: 'ððð§ðð«ðð¥ððð§ð®', description: 'General commands', id: `${prefix}generalmenu` },
-                    { title: 'ððð­ð­ð¢ð§ð ð¬ððð§ð®', description: 'Bot settings commands', id: `${prefix}settingsmenu` },
-                    { title: 'ðð°ð§ðð«ððð§ð®', description: 'Owner only commands', id: `${prefix}ownermenu` },
-                    { title: 'ðð«ð¨ð®ð©ððð§ð®', description: 'Group management', id: `${prefix}groupmenu` },
-                    { title: 'ððððð§ð®', description: 'AI & chat commands', id: `${prefix}aimenu` },
-                    { title: 'ðð¨ð°ð§ð¥ð¨ððððð§ð®', description: 'Media downloaders', id: `${prefix}downloadmenu` },
-                    { title: 'ððð¢ð­ð¢ð§ð ððð§ð®', description: 'Media editing tools', id: `${prefix}editingmenu` },
-                    { title: 'ðððððð­ð¬ððð§ð®', description: 'Text effect commands', id: `${prefix}effectsmenu` },
-                    { title: 'ðð­ð¢ð¥ð¬ððð§ð®', description: 'Utility commands', id: `${prefix}utilsmenu` },
-                    { title: 'ðð«ð¢ð¯ððð²ððð§ð®', description: 'Privacy commands', id: `${prefix}privacymenu` },
+                    { title: '𝐆𝐞𝐧𝐞𝐫𝐚𝐥𝐌𝐞𝐧𝐮', description: 'General commands', id: `${prefix}generalmenu` },
+                    { title: '𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬𝐌𝐞𝐧𝐮', description: 'Bot settings commands', id: `${prefix}settingsmenu` },
+                    { title: '𝐎𝐰𝐧𝐞𝐫𝐌𝐞𝐧𝐮', description: 'Owner only commands', id: `${prefix}ownermenu` },
+                    { title: '𝐆𝐫𝐨𝐮𝐩𝐌𝐞𝐧𝐮', description: 'Group management', id: `${prefix}groupmenu` },
+                    { title: '𝐀𝐈𝐌𝐞𝐧𝐮', description: 'AI & chat commands', id: `${prefix}aimenu` },
+                    { title: '𝐃𝐨𝐰𝐧𝐥𝐨𝐚𝐝𝐌𝐞𝐧𝐮', description: 'Media downloaders', id: `${prefix}downloadmenu` },
+                    { title: '𝐄𝐝𝐢𝐭𝐢𝐧𝐠𝐌𝐞𝐧𝐮', description: 'Media editing tools', id: `${prefix}editingmenu` },
+                    { title: '𝐄𝐟𝐟𝐞𝐜𝐭𝐬𝐌𝐞𝐧𝐮', description: 'Text effect commands', id: `${prefix}effectsmenu` },
+                    { title: '𝐔𝐭𝐢𝐥𝐬𝐌𝐞𝐧𝐮', description: 'Utility commands', id: `${prefix}utilsmenu` },
+                    { title: '𝐏𝐫𝐢𝐯𝐚𝐜𝐲𝐌𝐞𝐧𝐮', description: 'Privacy commands', id: `${prefix}privacymenu` },
                 ] },
         ];
 
@@ -90,38 +90,38 @@ export default {
 
         if (device === 'ios') {
             const iosMenuText =
-                `â­ââ ã Má´É´á´ã\n` +
-                `â \n` +
-                `â ${greeting}, @${m.sender.split('@')[0].split(':')[0]}\n` +
-                `â \n` +
-                `â Bot: GESTON-MD\n` +
-                `â Prefix: ${prefix}\n` +
-                `â Mode: ${mode}\n` +
-                `â \n` +
-                `â â ð¾ð¤ð§ð ð¾ð¤ð¢ð¢ðð£ðð¨ â\n` +
-                `â ${prefix}fullmenu â Display all commands\n` +
-                `â ${prefix}dev â Send developer contact\n` +
-                `â ${prefix}report â Report a bug to dev\n` +
-                `â \n` +
-                `â ðð£ðð¤ ð½ð¤ð©\n` +
-                `â ${prefix}ping â Check bot speed\n` +
-                `â ${prefix}settings â Show bot settings\n` +
-                `â ${prefix}mode â Toggle bot mode\n` +
-                `â ${prefix}uptime â Check bot uptime\n` +
-                `â \n` +
-                `â ð¾ðð©ððð¤ð§ð® ððð£ðªð¨\n` +
-                `â ${prefix}generalmenu â General commands\n` +
-                `â ${prefix}settingsmenu â Bot settings commands\n` +
-                `â ${prefix}ownermenu â Owner only commands\n` +
-                `â ${prefix}groupmenu â Group management\n` +
-                `â ${prefix}aimenu â AI & chat commands\n` +
-                `â ${prefix}downloadmenu â Media downloaders\n` +
-                `â ${prefix}editingmenu â Media editing tools\n` +
-                `â ${prefix}effectsmenu â Text effect commands\n` +
-                `â ${prefix}utilsmenu â Utility commands\n` +
-                `â ${prefix}privacymenu â Privacy commands\n` +
-                `â°âââââââââââââââ\n` +
-                `> Â©ðð¨ð°ðð«ðð ððð¬ð­ð¨ð§ ðððð¡`;
+                `╭─❏ 「 Mᴇɴᴜ」\n` +
+                `│ \n` +
+                `│ ${greeting}, @${m.sender.split('@')[0].split(':')[0]}\n` +
+                `│ \n` +
+                `│ Bot: GESTON-MD\n` +
+                `│ Prefix: ${prefix}\n` +
+                `│ Mode: ${mode}\n` +
+                `│ \n` +
+                `│ ⌜ 𝘾𝙤𝙧𝙚 𝘾𝙤𝙢𝙢𝙖𝙣𝙙𝙨 ⌟\n` +
+                `│ ${prefix}fullmenu — Display all commands\n` +
+                `│ ${prefix}dev — Send developer contact\n` +
+                `│ ${prefix}report — Report a bug to dev\n` +
+                `│ \n` +
+                `│ 𝙄𝙣𝙛𝙤 𝘽𝙤𝙩\n` +
+                `│ ${prefix}ping — Check bot speed\n` +
+                `│ ${prefix}settings — Show bot settings\n` +
+                `│ ${prefix}mode — Toggle bot mode\n` +
+                `│ ${prefix}uptime — Check bot uptime\n` +
+                `│ \n` +
+                `│ 𝘾𝙖𝙩𝙚𝙜𝙤𝙧𝙮 𝙈𝙚𝙣𝙪𝙨\n` +
+                `│ ${prefix}generalmenu — General commands\n` +
+                `│ ${prefix}settingsmenu — Bot settings commands\n` +
+                `│ ${prefix}ownermenu — Owner only commands\n` +
+                `│ ${prefix}groupmenu — Group management\n` +
+                `│ ${prefix}aimenu — AI & chat commands\n` +
+                `│ ${prefix}downloadmenu — Media downloaders\n` +
+                `│ ${prefix}editingmenu — Media editing tools\n` +
+                `│ ${prefix}effectsmenu — Text effect commands\n` +
+                `│ ${prefix}utilsmenu — Utility commands\n` +
+                `│ ${prefix}privacymenu — Privacy commands\n` +
+                `╰───────────────\n` +
+                `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐆𝐞𝐬𝐭𝐨𝐧 𝐓𝐞𝐜𝐡`;
             await client.sendMessage(m.chat, {
                 text: iosMenuText, mentions: [m.sender]
             });
@@ -131,18 +131,18 @@ export default {
         try {
             const btnV2 = new ButtonV2(client);
             btnV2.setBody(menuText)
-                .setFooter('> Â©ðð¨ð°ðð«ðð ððð¬ð­ð¨ð§ ðððð¡')
+                .setFooter('> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐆𝐞𝐬𝐭𝐨𝐧 𝐓𝐞𝐜𝐡')
                 .setThumbnail(pict)
-                .addButton('ðð®ð¥ð¥ððð§ð®', `${prefix}fullmenu`)
-                .addButton('ððð­ð­ð¢ð§ð ð¬', `${prefix}settings`)
-                .addButton('ððð¯ðð¥ð¨ð©ðð«', `${prefix}dev`);
+                .addButton('𝐅𝐮𝐥𝐥𝐌𝐞𝐧𝐮', `${prefix}fullmenu`)
+                .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${prefix}settings`)
+                .addButton('𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫', `${prefix}dev`);
             await btnV2.send(m.chat, { userJid: client.user.id, mentions: [m.sender] });
         } catch {
             try {
                 const msg = generateWAMessageFromContent(m.chat, proto.Message.fromObject({
                     interactiveMessage: {
                         body: { text: menuText },
-                        footer: { text: '> Â©ðð¨ð°ðð«ðð ððð¬ð­ð¨ð§ ðððð¡' },
+                        footer: { text: '> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐆𝐞𝐬𝐭𝐨𝐧 𝐓𝐞𝐜𝐡' },
                         header: { hasMediaAttachment: false },
                         contextInfo: {
                             mentionedJid: [m.sender],
@@ -183,7 +183,7 @@ export default {
             } catch {
                 await client.sendMessage(m.chat, {
                     image: pict,
-                    caption: menuText + '\n> Â©ðð¨ð°ðð«ðð ððð¬ð­ð¨ð§ ðððð¡',
+                    caption: menuText + '\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐆𝐞𝐬𝐭𝐨𝐧 𝐓𝐞𝐜𝐡',
                     mentions: [m.sender],
                     contextInfo: {
                         externalAdReply: {
@@ -199,7 +199,7 @@ export default {
                 });
                 await client.sendMessage(m.chat, {
                     listMessage: {
-                        title: 'ðððð ððððððð',
+                        title: '𝐕𝐈𝐄𝐖 𝐎𝐏𝐓𝐈𝐎𝐍𝐒',
                         description: 'Select a category to view its commands.',
                         buttonText: 'Browse Commands',
                         listType: 1,
